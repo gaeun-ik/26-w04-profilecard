@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <title>최가은 | 개인 프로필 카드</title>
   <link rel="stylesheet" href="style.css" />
   <!-- Font Awesome Icons (SNS 및 링크 아이콘용) -->
@@ -13,8 +14,19 @@
 </head>
 <body>
   <main class="card-container">
-    <!-- 배경 헤더 영역 -->
-    <div class="card-header"></div>
+    <!-- 배경 헤더 영역 + 우측 상단 다크모드 전환 버튼 -->
+    <div class="card-header">
+      <button
+        type="button"
+        class="theme-toggle-btn"
+        id="themeToggle"
+        aria-label="다크모드로 전환"
+        aria-pressed="false"
+      >
+        <i class="fa-solid fa-moon" id="themeIcon" aria-hidden="true"></i>
+        <span id="themeText">다크모드</span>
+      </button>
+    </div>
 
     <!-- 프로필 콘텐츠 영역 -->
     <div class="card-body">
