@@ -1,19 +1,20 @@
 /* CSS 변수를 이용한 회색 · 하늘색 · 푸른 계열 라이트/다크 색상 정의 */
 :root {
   color-scheme: light dark;
-  --primary-color: #0369a1;
-  --primary-hover: #075985;
-  --sky-accent: #38bdf8;
-  --bg-gradient: linear-gradient(135deg, #e2e8f0 0%, #bae6fd 52%, #93c5fd 100%);
-  --card-gradient: linear-gradient(165deg, #ffffff 0%, #f1f5f9 55%, #e0f2fe 100%);
-  --header-gradient: linear-gradient(135deg, #64748b 0%, #38bdf8 58%, #2563eb 100%);
-  --link-bg: #f8fafc;
-  --link-hover-bg: #e0f2fe;
+  --primary-color: #2563eb;
+  --primary-hover: #1d4ed8;
+  --sky-accent: #7dd3fc;
+  --bg-gradient: linear-gradient(135deg, #cbd5e1 0%, #bae6fd 50%, #93c5fd 100%);
+  --card-gradient: linear-gradient(175deg, #f8fafc 0%, #e2e8f0 45%, #e0f2fe 100%);
+  --header-gradient: linear-gradient(135deg, #94a3b8 0%, #7dd3fc 52%, #60a5fa 100%);
+  --button-primary-gradient: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+  --link-bg: #f1f5f9;
+  --link-hover-bg: #dbeafe;
   --link-border: #cbd5e1;
   --text-main: #1e293b;
   --text-sub: #475569;
-  --border-img: #f8fafc;
-  --shadow: 0 18px 36px rgba(15, 23, 42, 0.16);
+  --border-img: #e0f2fe;
+  --shadow: 0 18px 36px rgba(30, 41, 59, 0.16);
 }
 
 /* 시스템 다크모드 또는 수동 다크모드([data-theme="dark"]) 적용 */
@@ -23,14 +24,15 @@
     --primary-hover: #7dd3fc;
     --sky-accent: #7dd3fc;
     --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0c4a6e 100%);
-    --card-gradient: linear-gradient(165deg, #1e293b 0%, #0f172a 100%);
-    --header-gradient: linear-gradient(135deg, #334155 0%, #0369a1 60%, #0284c7 100%);
-    --link-bg: #243247;
+    --card-gradient: linear-gradient(175deg, #1e293b 0%, #172554 100%);
+    --header-gradient: linear-gradient(135deg, #475569 0%, #0284c7 55%, #1d4ed8 100%);
+    --button-primary-gradient: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 100%);
+    --link-bg: #273449;
     --link-hover-bg: #1e3a5f;
     --link-border: #475569;
     --text-main: #f1f5f9;
     --text-sub: #cbd5e1;
-    --border-img: #1e293b;
+    --border-img: #334155;
     --shadow: 0 20px 42px rgba(0, 0, 0, 0.5);
   }
 }
@@ -41,14 +43,15 @@
   --primary-hover: #7dd3fc;
   --sky-accent: #7dd3fc;
   --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0c4a6e 100%);
-  --card-gradient: linear-gradient(165deg, #1e293b 0%, #0f172a 100%);
-  --header-gradient: linear-gradient(135deg, #334155 0%, #0369a1 60%, #0284c7 100%);
-  --link-bg: #243247;
+  --card-gradient: linear-gradient(175deg, #1e293b 0%, #172554 100%);
+  --header-gradient: linear-gradient(135deg, #475569 0%, #0284c7 55%, #1d4ed8 100%);
+  --button-primary-gradient: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 100%);
+  --link-bg: #273449;
   --link-hover-bg: #1e3a5f;
   --link-border: #475569;
   --text-main: #f1f5f9;
   --text-sub: #cbd5e1;
-  --border-img: #1e293b;
+  --border-img: #334155;
   --shadow: 0 20px 42px rgba(0, 0, 0, 0.5);
 }
 
@@ -64,7 +67,7 @@
 }
 
 body {
-  font-family: 'Gowun Dodum', system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  font-family: 'Gaegu', system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif;
   min-block-size: 100dvh;
   display: flex;
   justify-content: center;
@@ -74,13 +77,13 @@ body {
   transition: background 0.3s ease;
 }
 
-/* 카드 컨테이너 (부드러운 그라데이션 배경) */
+/* 카드 컨테이너 (회색·하늘색 그라데이션 & 둥근 모서리) */
 .card-container {
   inline-size: 100%;
-  max-inline-size: 380px;
+  max-inline-size: 385px;
   background: var(--card-gradient);
-  border: 1px solid rgba(148, 163, 184, 0.35);
-  border-radius: 26px;
+  border: 2px solid var(--link-border);
+  border-radius: 30px;
   overflow: hidden;
   box-shadow: var(--shadow);
   transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
@@ -95,7 +98,7 @@ body {
 
 /* 카드 헤더 배경 & 우측 상단 다크모드 버튼 */
 .card-header {
-  block-size: 124px;
+  block-size: 126px;
   background: var(--header-gradient);
   position: relative;
   display: flex;
@@ -108,22 +111,22 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-block-size: 34px;
-  padding: 6px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  min-block-size: 36px;
+  padding: 6px 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
   border-radius: 999px;
-  background-color: rgba(15, 23, 42, 0.3);
+  background-color: rgba(51, 65, 85, 0.42);
   color: #ffffff;
-  font-family: 'Jua', 'Gowun Dodum', sans-serif;
-  font-size: 0.85rem;
-  letter-spacing: 0.02em;
+  font-family: 'Gaegu', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
   cursor: pointer;
   backdrop-filter: blur(6px);
   transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .theme-toggle-btn:hover {
-  background-color: rgba(15, 23, 42, 0.5);
+  background-color: rgba(51, 65, 85, 0.65);
 }
 
 /* 카드 바디 */
@@ -136,11 +139,11 @@ body {
 .profile-img-container {
   inline-size: 112px;
   block-size: 112px;
-  margin: -56px auto 16px;
+  margin: -56px auto 14px;
   border-radius: 50%;
-  border: 4px solid var(--border-img);
+  border: 5px solid var(--border-img);
   overflow: hidden;
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+  box-shadow: 0 6px 16px rgba(30, 41, 59, 0.18);
   background-color: var(--link-bg);
 }
 
@@ -160,9 +163,9 @@ body {
 
 /* 이름 & 직함 */
 .profile-name {
-  font-family: 'Jua', 'Gowun Dodum', sans-serif;
-  font-size: 1.75rem;
-  font-weight: 400;
+  font-family: 'Gaegu', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--text-main);
   margin-block-end: 4px;
@@ -170,21 +173,23 @@ body {
 
 .profile-role {
   display: inline-block;
-  padding: 3px 12px;
+  padding: 4px 14px;
+  border: 1px solid var(--link-border);
   border-radius: 999px;
   background-color: var(--link-hover-bg);
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 1.05rem;
+  font-weight: 700;
   color: var(--primary-color);
   margin-block-end: 14px;
 }
 
 /* 한 줄 소개 */
 .profile-bio {
-  font-size: 0.96rem;
+  font-size: 1.15rem;
+  font-weight: 400;
   color: var(--text-sub);
-  line-height: 1.65;
-  margin-block-end: 22px;
+  line-height: 1.55;
+  margin-block-end: 20px;
   word-break: keep-all;
 }
 
@@ -199,7 +204,7 @@ body {
 .social-btn {
   inline-size: 44px;
   block-size: 44px;
-  border: 1px solid var(--link-border);
+  border: 1.5px solid var(--link-border);
   border-radius: 50%;
   background-color: var(--link-bg);
   color: var(--text-main);
@@ -217,7 +222,7 @@ body {
 }
 
 .social-btn.github:hover {
-  background-color: #334155;
+  background-color: #475569;
 }
 
 .social-btn.linkedin:hover {
@@ -225,7 +230,7 @@ body {
 }
 
 .social-btn.instagram:hover {
-  background-color: #38bdf8;
+  background-color: #60a5fa;
   color: #0f172a;
 }
 
@@ -242,15 +247,15 @@ body {
   justify-content: center;
   gap: 10px;
   inline-size: 100%;
-  min-block-size: 46px;
-  padding: 11px 16px;
-  border: 1px solid var(--link-border);
-  border-radius: 16px;
+  min-block-size: 48px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--link-border);
+  border-radius: 999px;
   background-color: var(--link-bg);
   color: var(--text-main);
-  font-family: 'Jua', 'Gowun Dodum', sans-serif;
-  font-size: 1rem;
-  letter-spacing: 0.01em;
+  font-family: 'Gaegu', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
   text-decoration: none;
   transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
@@ -262,13 +267,13 @@ body {
 }
 
 .link-btn--primary {
-  border-color: var(--primary-color);
-  background-color: var(--primary-color);
+  border-color: transparent;
+  background: var(--button-primary-gradient);
   color: #ffffff;
 }
 
 .link-btn--primary:hover {
-  background-color: var(--primary-hover);
+  filter: brightness(1.05);
   color: #ffffff;
 }
 
@@ -297,10 +302,10 @@ body {
   }
 
   .profile-name {
-    font-size: 1.55rem;
+    font-size: 1.95rem;
   }
 
   .profile-bio {
-    font-size: 0.92rem;
+    font-size: 1.05rem;
   }
 }
