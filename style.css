@@ -1,14 +1,16 @@
 /* Google Font 추가 */
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
 
-/* CSS 변수를 이용한 색상 정의 (원하는 색상으로 쉽게 변경 가능) */
+/* CSS 변수를 이용한 색상 정의 */
 :root {
-  --primary-color: #6c5ce7;       /* 메인 포인트 컬러 (보라/인디고) */
-  --primary-hover: #5a4bcf;       /* 호버 시 컬러 */
-  --bg-gradient: linear-gradient(135deg, #a8c0ff 0%, #3f2b96 100%); /* 전체 배경 */
-  --card-bg: #ffffff;             /* 카드 배경색 */
-  --text-main: #2d3436;           /* 기본 텍스트 */
-  --text-sub: #636e72;            /* 보조 텍스트 */
+  --primary-color: #4f46e5;
+  --primary-hover: #4338ca;
+  --bg-gradient: linear-gradient(135deg, #a8c0ff 0%, #3f2b96 100%);
+  --card-bg: #ffffff;
+  --link-bg: #f4f6fb;
+  --link-border: #e2e8f0;
+  --text-main: #1e293b;
+  --text-sub: #475569;
   --shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
 }
 
@@ -20,8 +22,8 @@
 }
 
 body {
-  font-family: 'Noto Sans KR', sans-serif;
-  min-height: 100vh;
+  font-family: 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+  min-block-size: 100dvh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -31,8 +33,8 @@ body {
 
 /* 카드 컨테이너 */
 .card-container {
-  width: 100%;
-  max-width: 360px; /* PC 화면에서 너무 커지지 않도록 설정 */
+  inline-size: 100%;
+  max-inline-size: 380px;
   background-color: var(--card-bg);
   border-radius: 20px;
   overflow: hidden;
@@ -42,37 +44,38 @@ body {
 }
 
 .card-container:hover {
-  transform: translateY(-8px);
+  transform: translateY(-6px);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
 }
 
 /* 카드 헤더 배경 */
 .card-header {
-  height: 120px;
-  background: linear-gradient(135deg, var(--primary-color), #8c7ae6);
+  block-size: 120px;
+  background: linear-gradient(135deg, var(--primary-color), #7c3aed);
 }
 
 /* 카드 바디 */
 .card-body {
-  padding: 0 24px 32px;
+  padding: 0 24px 30px;
   position: relative;
 }
 
 /* 원형 프로필 이미지 */
 .profile-img-container {
-  width: 110px;
-  height: 110px;
-  margin: -55px auto 16px; /* 헤더 영역에 걸치도록 마진 적용 */
+  inline-size: 110px;
+  block-size: 110px;
+  margin: -55px auto 16px;
   border-radius: 50%;
   border: 4px solid #ffffff;
   overflow: hidden;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  background-color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  background-color: #ffffff;
 }
 
 .profile-img {
-  width: 100%;
-  height: 100%;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
   object-fit: cover;
   transition: transform 0.3s ease;
 }
@@ -86,55 +89,54 @@ body {
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--text-main);
-  margin-bottom: 4px;
+  margin-block-end: 4px;
 }
 
 .profile-role {
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--primary-color);
-  margin-bottom: 16px;
+  margin-block-end: 14px;
 }
 
 /* 한 줄 소개 */
 .profile-bio {
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   color: var(--text-sub);
   line-height: 1.6;
-  margin-bottom: 24px;
-  word-break: keep-all; /* 한글 단어 단위 줄바꿈 */
+  margin-block-end: 22px;
+  word-break: keep-all;
 }
 
 /* SNS 아이콘 영역 */
 .social-links {
   display: flex;
   justify-content: center;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 14px;
+  margin-block-end: 22px;
 }
 
 .social-btn {
-  width: 42px;
-  height: 42px;
+  inline-size: 42px;
+  block-size: 42px;
   border-radius: 50%;
-  background-color: #f1f2f6;
+  background-color: var(--link-bg);
   color: var(--text-main);
   display: flex;
   justify-content: center;
   align-items: center;
   text-decoration: none;
-  font-size: 1.2rem;
-  transition: all 0.3s ease;
+  font-size: 1.15rem;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }
 
-/* SNS 아이콘 호버 효과 */
 .social-btn:hover {
   color: #ffffff;
   transform: translateY(-3px);
 }
 
 .social-btn.github:hover {
-  background-color: #333333;
+  background-color: #24292f;
 }
 
 .social-btn.linkedin:hover {
@@ -145,36 +147,60 @@ body {
   background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
 }
 
-/* 연락하기 버튼 */
-.contact-btn {
-  width: 100%;
-  padding: 12px;
-  border: none;
-  border-radius: 12px;
-  background-color: var(--primary-color);
-  color: #ffffff;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.1s ease;
+/* 링크 버튼 섹션 */
+.link-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.contact-btn:hover {
+.link-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  inline-size: 100%;
+  min-block-size: 46px;
+  padding: 11px 16px;
+  border: 1px solid var(--link-border);
+  border-radius: 12px;
+  background-color: var(--link-bg);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.link-btn:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.link-btn--primary {
+  border-color: var(--primary-color);
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+.link-btn--primary:hover {
   background-color: var(--primary-hover);
 }
 
-.contact-btn:active {
-  transform: scale(0.98);
+/* 키보드 포커스 표시 */
+:where(a:any-link, button):focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 3px;
 }
 
-/* 반응형 미디어 쿼리 (모바일 세부 조정) */
+/* 반응형 미디어 쿼리 */
 @media (max-width: 480px) {
   body {
     padding: 16px;
   }
 
   .card-container {
-    max-width: 100%;
+    max-inline-size: 100%;
   }
 
   .profile-name {

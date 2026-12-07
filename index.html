@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>개인 프로필 카드</title>
+  <title>최가은 | 개인 프로필 카드</title>
   <link rel="stylesheet" href="style.css" />
-  <!-- Font Awesome Icons (SNS 아이콘용) -->
+  <!-- Font Awesome Icons (SNS 및 링크 아이콘용) -->
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
   />
 </head>
 <body>
-  <div class="card-container">
+  <main class="card-container">
     <!-- 배경 헤더 영역 -->
     <div class="card-header"></div>
 
@@ -21,23 +21,25 @@
       <!-- 원형 프로필 사진 -->
       <div class="profile-img-container">
         <img
-          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80"
-          alt="프로필 이미지"
+          src="https://github.com/gaeun-ik.png"
+          alt="최가은 프로필 이미지"
           class="profile-img"
+          width="110"
+          height="110"
         />
       </div>
 
       <!-- 이름 및 직함/역할 -->
-      <h2 class="profile-name">최가은</h2>
-      <p class="profile-role">Frontend Developer</p>
+      <h1 class="profile-name">최가은</h1>
+      <p class="profile-role">사이버보안과 1학년 · Web &amp; Security</p>
 
       <!-- 한 줄 소개 -->
       <p class="profile-bio">
-        엔지니어를 목표로 하고 있습니다.
+        한국폴리텍대학 강서캠퍼스 사이버보안과에서 웹 개발과 보안 기술을 함께 배우고 있습니다.
       </p>
 
       <!-- SNS 아이콘 링크 -->
-      <div class="social-links">
+      <nav class="social-links" aria-label="소셜 링크">
         <a
           href="https://github.com/gaeun-ik"
           target="_blank"
@@ -45,23 +47,60 @@
           class="social-btn github"
           aria-label="GitHub"
         >
-          <i class="fa-brands fa-github"></i>
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
         </a>
         <a
-          href="https://instagram.com"
+          href="https://www.linkedin.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-btn linkedin"
+          aria-label="LinkedIn"
+        >
+          <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+        </a>
+        <a
+          href="https://www.instagram.com"
           target="_blank"
           rel="noopener noreferrer"
           class="social-btn instagram"
           aria-label="Instagram"
         >
-          <i class="fa-brands fa-instagram"></i>
+          <i class="fa-brands fa-instagram" aria-hidden="true"></i>
         </a>
-      </div>
+      </nav>
 
-      <!-- 인터랙티브 버튼 -->
-      <button class="contact-btn" id="contactBtn">연락하기</button>
+      <!-- 링크 버튼 섹션 -->
+      <section class="link-section" aria-label="주요 링크 목록">
+        <a
+          href="https://gaeun-ik.github.io/26-w13-portfolio/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-btn link-btn--primary"
+        >
+          <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+          <span>웹콘텐츠 포트폴리오 허브</span>
+        </a>
+        <a
+          href="https://github.com/gaeun-ik"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-btn"
+        >
+          <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+          <span>GitHub 저장소 둘러보기</span>
+        </a>
+        <a
+          href="https://gaeun-ik.github.io/26-w12-password/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-btn"
+        >
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          <span>비밀번호 보안 도구 체험</span>
+        </a>
+      </section>
     </div>
-  </div>
+  </main>
 
   <script src="script.js"></script>
 </body>
